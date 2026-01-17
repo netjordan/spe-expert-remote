@@ -1,152 +1,274 @@
+/* SPE Remote Control - Styles */
+/* Originally by OH2GEK, updated by G7SMD */
 
-.wrapper {
-background: black;
-      position: relative;
-           width: 547px;
-      height: 155px;
-      margin: 5px auto 0 auto;
-      padding-bottom: 30px;
-      border: 1px solid #ccc;
-      border-radius: 3px;
-      clear: both;
-    }
-
-    .box {
-      float: left;
-      width: 70px;
-      height: 40px;
-      box-sizing: border-box;
-    }
-
-
-.box_2 {
-   
-      float: left;
-      width: 260px;
-      height: 40px;
-      box-sizing: border-box;
-    }
-
-.box_3 {
-
-      float: left;
-      margin-left: 10px;    
-      width: 90px;
-      height: 29px;
-      box-sizing: border-box;
-      font-size: 15px;
-    }
-
-.box_4 {
-
-      float: left;
-      margin-left: 5px;
-      width: 535px;
-      height: 10px;
-      box-sizing: border-box;
-    }
-
-.box_5 {
-
-      float: left;
-      margin-left: 0px;
-      width: 40px;
-      height: 29px;
-      box-sizing: border-box;
-    }
-
-
-.box_6 {
-
-      float: left;
-      margin-left: 0px;
-      width: 300px;
-      height: 29px;
-      box-sizing: border-box;
-      font-size: 15px;
-    }
-
-
-.box_7 {
-
-      float: left;
-      margin-left: 0px;
-      width: 90px;
-      height: 29px;
-      box-sizing: border-box;
-      font-size: 10px;
-    }
-
-
-
-.ce {
-       margin-left: 20px;
-	margin-top: 30px;
-	
-    }
-
-
-   .center {
-      text-align: center;
-      width: 540px;
-      height: 32px;
-      margin: auto 5px 1px 5px;  
+* {
     box-sizing: border-box;
-    }
-
-
-
-
-
-    .container {
-      width: 550px;
-      margin: 0 auto;
-      text-align: center;
-   
- }
-
-    .gauge {
-      width: 100px;
-      height: 60px;
-    }
-
-    button {
-      margin: 30px 5px 0 2px;
-      padding: 16px 40px;
-      border-radius: 5px;
-      font-size: 18px;
-      border: none;
-      background: #34aadc;
-      color: white;
-      cursor: pointer;
-    }
-
-
-.bar-step {
-    position:absolute;
-    margin-top:-20px;
-	z-index:1;
-    font-size:12px;
+    margin: 0;
+    padding: 0;
 }
-.label-txt {
-    float: left;
-    letter-spacing: 0px;
-    margin-top: 7px;
-	font-size: 11px;
-    color:#FFF8DC;
+
+body {
+    background: #1a1a1a;
+    color: #00ff00;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    min-width: 280px;
+    padding: 8px;
 }
-.label-line {
-    float: right;
-    background: #008B8B;
-    height:28px;
-	width:1px;
-    margin-left: 2px;
-    margin-top: 12px
+
+.panel {
+    background: #0d0d0d;
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 10px;
+    max-width: 400px;
+    margin: 0 auto;
 }
-.label-percent {
-    float: right;
-    margin-left: 1px;
-	font-size: 11px;
-    margin-top:7px;
-    color:#FFF8DC;
+
+/* Status indicators row */
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 10px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.status-dot.green { background: #28a745; }
+.status-dot.red { background: #dc3545; }
+.status-dot.yellow { background: #ffc107; }
+
+/* Main display area - like LCD */
+.lcd-display {
+    background: #000;
+    border: 2px solid #444;
+    border-radius: 4px;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+/* Top row: TX/RX, Band, Antenna, Input */
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.info-badge {
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 3px;
+    padding: 3px 8px;
+    font-size: 12px;
+    color: #0f0;
+}
+
+.info-badge.tx-active {
+    background: #dc3545;
+    color: #fff;
+    animation: tx-blink 0.5s infinite;
+}
+
+@keyframes tx-blink {
+    50% { opacity: 0.7; }
+}
+
+.info-badge.oper-active {
+    background: #b8860b;
+    color: #fff;
+}
+
+/* Power output display */
+.power-display {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.power-value {
+    font-size: 36px;
+    font-weight: bold;
+    color: #0f0;
+    letter-spacing: 2px;
+}
+
+.power-unit {
+    font-size: 16px;
+    color: #0a0;
+    margin-left: 4px;
+}
+
+.peak-indicator {
+    display: block;
+    font-size: 12px;
+    color: #ff0;
+    margin-top: 2px;
+}
+
+/* Power bar */
+.power-bar-container {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 3px;
+    height: 16px;
+    margin: 8px 0;
+    overflow: visible;
+    position: relative;
+}
+
+.power-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #28a745 0%, #28a745 60%, #ffc107 80%, #dc3545 100%);
+    transition: width 0.15s ease;
+    border-radius: 2px;
+}
+
+.peak-marker {
+    position: absolute;
+    top: -2px;
+    width: 2px;
+    height: 20px;
+    background: #ff0;
+    transition: left 0.1s ease;
+    box-shadow: 0 0 4px #ff0;
+}
+
+.power-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: #666;
+    margin-top: 2px;
+}
+
+/* Meters row */
+.meters-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.meter {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 6px 4px;
+    text-align: center;
+}
+
+.meter-label {
+    font-size: 9px;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.meter-value {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.meter-value.good { color: #28a745; }
+.meter-value.warn { color: #ffc107; }
+.meter-value.bad { color: #dc3545; }
+
+/* Error/Warning display */
+.alert-display {
+    min-height: 18px;
+    text-align: center;
+    font-size: 11px;
+    padding: 2px;
+}
+
+.alert-display.has-error {
+    color: #ff4444;
+    animation: error-flash 0.5s infinite;
+}
+
+.alert-display.has-warning {
+    color: #ffc107;
+}
+
+@keyframes error-flash {
+    50% { opacity: 0.5; }
+}
+
+/* Control buttons */
+.controls {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.ctrl-btn {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #ccc;
+    padding: 8px 4px;
+    font-size: 10px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+    background: #3a3a3a;
+    border-color: #666;
+    color: #fff;
+}
+
+.ctrl-btn:active:not(:disabled) {
+    background: #444;
+    transform: scale(0.97);
+}
+
+.ctrl-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.ctrl-btn.active {
+    background: #b8860b;
+    border-color: #d4a000;
+    color: #fff;
+}
+
+/* Footer */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 9px;
+    color: #444;
+}
+
+/* SWR Antenna display */
+.aswr-display {
+    text-align: center;
+    font-size: 10px;
+    color: #666;
+}
+
+/* Responsive adjustments */
+@media (max-width: 350px) {
+    body { padding: 4px; font-size: 12px; }
+    .panel { padding: 6px; }
+    .power-value { font-size: 28px; }
+    .meters-row { grid-template-columns: repeat(2, 1fr); }
+    .controls { grid-template-columns: repeat(3, 1fr); }
+    .meter-value { font-size: 14px; }
 }
